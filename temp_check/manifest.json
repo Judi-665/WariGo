@@ -1,0 +1,17 @@
+{
+  "name": "Wari — Gestion de ventes et dépenses",
+  "short_name": "Wari",
+  "description": "Gérez vos ventes et dépenses aussi simplement qu'un message.",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FAF6EC",
+  "theme_color": "#22345A",
+  "orientation": "portrait",
+  "lang": "fr",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
