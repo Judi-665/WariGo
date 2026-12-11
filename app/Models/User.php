@@ -6,8 +6,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use App\Models\PdfExport;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Notifications\VerifyEmailNotification;
+use App\Notifications\ResetPasswordNotification;
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
     use HasFactory, Notifiable;
 
@@ -18,6 +21,7 @@ class User extends Authenticatable
         'email',
         'password',
         'trial_ends_at',
+        'email_verification_required',
     ];
 
     protected $hidden = [
@@ -138,6 +142,16 @@ class User extends Authenticatable
     public function factures()
 {
     return $this->hasMany(Facture::class);
+}
+
+public function sendEmailVerificationNotification(): void
+{
+    $this->notify(new VerifyEmailNotification());
+}
+
+public function sendPasswordResetNotification($token): void
+{
+    $this->notify(new ResetPasswordNotification($token));
 }
 
 }
