@@ -20,13 +20,13 @@ Route::get('/', function () {
 
 Route::get('/profile', function () {
     return view('profile');
-})->middleware('auth')->name('profile.edit');
+})->middleware(['auth', 'email.verified.required'])->name('profile.edit');
 
 // ============================================================
 // COMMERÇANT — connecté (guard "web" par défaut)
 // ============================================================
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'email.verified.required'])->group(function () {
 
     // Abonnement — toujours accessible, même expiré (sinon impossible de payer/renouveler)
     Route::get('/abonnement', [AbonnementController::class, 'index'])->name('abonnement.index');
@@ -51,12 +51,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/factures/{facture}/pdf', [FactureController::class, 'pdf'])->name('factures.pdf');
 });
 
-Route::middleware(['auth', 'abonnement.actif'])->group(function () {
+Route::middleware(['auth', 'email.verified.required', 'abonnement.actif'])->group(function () {
     // Actions bloquées si l'abonnement/essai a expiré
     Route::post('/operations', [DashboardController::class, 'storeOperation'])->name('operations.store');
 });
 
-Route::middleware(['auth', 'abonnement.actif', 'throttle:30,1'])->group(function () {
+Route::middleware(['auth', 'email.verified.required', 'abonnement.actif', 'throttle:30,1'])->group(function () {
     Route::post('/assistant/analyser', [AssistantController::class, 'analyser'])->name('assistant.analyser');
     Route::post('/assistant/confirmer', [AssistantController::class, 'confirmer'])->name('assistant.confirmer');
 });

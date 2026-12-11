@@ -3,10 +3,10 @@
 
 @section('content')
 
-<h5 class="fw-bold mb-1">Vérifie ton adresse email</h5>
+<h5 class="fw-bold mb-1">Vérifiez votre adresse email</h5>
 <p class="text-secondary small mb-4">
     Merci de vous être inscrit ! Avant de continuer, pouvez-vous confirmer votre adresse email en cliquant sur le lien qu'on vient de vous envoyer ?
-    Si vous ne l'avez pas reçu, on peut vous le renvoyer.
+    Si vous ne l'avez pas reçu, cliquez sur le bouton ci-dessous pour en demander un nouveau.
 </p>
 
 @if (session('status') == 'verification-link-sent')
